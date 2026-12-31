@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>Editorial Builder Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111115;
+      --surface-2: #18181f;
+      --ink: #f4f4f6;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.11);
+      --accent: #eab308;
+      --accent-blue: #60a5fa;
+      --dot: rgba(255, 255, 255, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.12);
+      --accent: #ca8a04;
+      --accent-blue: #2563eb;
+      --dot: rgba(15, 23, 42, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .serif-display {
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+
+    .accent-dot { color: var(--accent); }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .nav-link:hover { color: var(--ink); }
+
+    .btn-ed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-ed:hover {
+      border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+      transform: translateY(-1px);
+    }
+    .btn-ed.primary {
+      background: var(--accent);
+      color: #09090b;
+      border-color: transparent;
+    }
+    .btn-ed.primary:hover { filter: brightness(1.06); }
+
+    .input-ed {
+      width: 100%;
+      padding: 0.625rem 0.8rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .input-ed:focus { border-color: var(--accent); }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      transition: border-color 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover {
+      border-color: rgba(234, 179, 8, 0.55);
+      transform: translateY(-4px) scale(1.018);
+      box-shadow: 0 22px 46px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(234, 179, 8, 0.14);
+    }
+
+    .strip-card {
+      transform: translateY(10px) scale(0.96);
+      opacity: 0.72;
+      transition: border-color 0.24s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.35s ease;
+    }
+    .strip-card.in-rail {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .strip-card:hover {
+      border-color: rgba(234, 179, 8, 0.6);
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 24px 52px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(234, 179, 8, 0.18);
+    }
+
+    .writing-item {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .writing-item:hover { transform: translateY(-3px) scale(1.012); }
+
+    .entry-row {
+      border-radius: 12px;
+      padding-left: 8px;
+      padding-right: 8px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .entry-row:hover {
+      transform: translateY(-2px) scale(1.01);
+      background-color: color-mix(in srgb, var(--surface-2) 65%, transparent);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-on-scroll, .strip-card, .project-card, .writing-item, .entry-row, .btn-ed {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 1.5rem;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Full-screen Entry Detail View */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      overflow-y: auto;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+    }
+    .detail-overlay.show { display: block; }
+
+    /* Lightbox Zoom Overlay */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-overlay.show { display: flex; }
+
+    .tab-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #09090b;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Editorial Topbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_84%,transparent)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 text-sm font-bold tracking-wider uppercase no-underline text-[var(--ink)] shrink-0">
+        <span class="grid grid-cols-3 gap-0.5 p-1 rounded border border-[var(--line)] bg-[var(--surface)]" aria-hidden="true">
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--accent)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+          <span class="w-1 h-1 rounded-full bg-[var(--ink)]"></span>
+        </span>
+        <span id="brandName">PORTFOLIO</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6" aria-label="Primary">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#competitions" class="nav-link">Competitions</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#academic" class="nav-link">Academic</a>
+        <a href="#leadership" class="nav-link">Leadership</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <button type="button" id="searchModalBtn" class="btn-ed !py-1.5 !px-3 text-xs" title="Quick search (Ctrl/Cmd + K)">
+          <span>Search</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[10px] text-[var(--muted)]">⌘K</kbd>
+        </button>
+        <button type="button" id="themeBtn" class="btn-ed !py-1.5 !px-2.5 text-xs" aria-label="Toggle light or dark theme">☀️/🌙</button>
+        <button type="button" id="editProfileBtn" class="btn-ed !py-1.5 !px-3 text-xs">Edit Profile</button>
+        <button type="button" id="exportBtn" class="btn-ed !py-1.5 !px-3 text-xs hidden sm:inline-flex">Export</button>
+        <button type="button" id="importBtn" class="btn-ed !py-1.5 !px-3 text-xs hidden sm:inline-flex">Import</button>
+        <input type="file" id="importFile" accept="application/json" class="hidden">
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
+    <!-- Hero -->
+    <section class="pt-16 pb-16 sm:pt-24 sm:pb-20 text-center">
+      <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] mb-7">
+        <div class="relative w-7 h-7 rounded-full overflow-hidden bg-[var(--surface-2)] border border-[var(--line)] flex items-center justify-center text-[11px] font-bold">
+          <img id="heroAvatarImg" alt="Profile avatar" class="w-full h-full object-cover hidden">
+          <span id="heroAvatarInitials">KP</span>
+        </div>
+        <span id="heroMetaLine" class="text-xs text-[var(--muted)] font-medium">Physics &amp; Electronics • Year 2</span>
+      </div>
+
+      <h1 id="heroHeadline" class="serif-display text-4xl sm:text-6xl md:text-7xl font-normal leading-[1.06] max-w-4xl mx-auto">
+        Hey, I&rsquo;m <span class="font-semibold">Kavindu</span>. I&rsquo;m a builder of technical projects, circuits, and research notes, with a genuine obsession for making useful things<span class="accent-dot">.</span>
+      </h1>
+
+      <p id="heroIntro" class="mt-6 text-base sm:text-lg text-[var(--muted)] max-w-2xl mx-auto">
+        Documenting my academic milestones, hands-on electronics builds, competitions, and written notes in one clean place.
+      </p>
+
+      <div class="mt-8 flex items-center justify-center gap-3 flex-wrap">
+        <button type="button" id="heroAddBtn" class="btn-ed primary">＋ Add Entry</button>
+        <a id="linkWebsite" href="#about" target="_blank" rel="noopener noreferrer" class="btn-ed no-underline">Website ↗</a>
+        <a id="linkGithub" href="#about" target="_blank" rel="noopener noreferrer" class="btn-ed no-underline">GitHub ↗</a>
+        <a id="linkEmail" href="#about" class="btn-ed no-underline">Email</a>
+      </div>
+    </section>
+
+    <!-- 1. Technical Projects (Horizontal Card Strip) -->
+    <section id="projects" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="serif-display text-4xl sm:text-5xl font-normal">Projects<span class="accent-dot">.</span></h2>
+          <p class="text-sm sm:text-base text-[var(--muted)] mt-1.5">
+            Hardware builds, circuits, and software utilities. Scroll horizontally or hover to lift.
+          </p>
+        </div>
+        <button type="button" data-add-cat="projects" class="btn-ed self-start sm:self-auto">＋ Add Project</button>
+      </div>
+      <div id="projectsStrip" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
+    </section>
+
+    <!-- 2. Competitions & Exhibitions (Horizontal Card Strip) -->
+    <section id="competitions" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="serif-display text-4xl sm:text-5xl font-normal">Competitions<span class="accent-dot">.</span></h2>
+          <p class="text-sm sm:text-base text-[var(--muted)] mt-1.5">
+            Exhibitions, circuit challenges, and innovation contests.
+          </p>
+        </div>
+        <button type="button" data-add-cat="competitions" class="btn-ed self-start sm:self-auto">＋ Add Competition</button>
+      </div>
+      <div id="competitionsStrip" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
+    </section>
+
+    <!-- 3. Research & Innovation (Centered Editorial Block) -->
+    <section id="research" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="serif-display text-4xl sm:text-5xl font-normal">Research &amp; Innovation<span class="accent-dot">.</span></h2>
+          <p class="text-sm sm:text-base text-[var(--muted)] mt-1.5">
+            Experimental lab studies, thermal measurements, and technical notes.
+          </p>
+        </div>
+        <button type="button" data-add-cat="research" class="btn-ed self-start sm:self-auto">＋ Add Research</button>
+      </div>
+      <div id="researchFeed" class="max-w-2xl mx-auto space-y-10 text-center"></div>
+    </section>
+
+    <!-- 4. Academic Achievements (Centered Editorial Block) -->
+    <section id="academic" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="serif-display text-4xl sm:text-5xl font-normal">Academic Achievements<span class="accent-dot">.</span></h2>
+          <p class="text-sm sm:text-base text-[var(--muted)] mt-1.5">
+            Coursework honors, colloquiums, and academic milestones.
+          </p>
+        </div>
+        <button type="button" data-add-cat="academic" class="btn-ed self-start sm:self-auto">＋ Add Academic</button>
+      </div>
+      <div id="academicFeed" class="max-w-2xl mx-auto space-y-10 text-center"></div>
+    </section>
+
+    <!-- 5. Leadership & Contribution (Horizontal Card Strip) -->
+    <section id="leadership" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="serif-display text-4xl sm:text-5xl font-normal">Leadership &amp; Contribution<span class="accent-dot">.</span></h2>
+          <p class="text-sm sm:text-base text-[var(--muted)] mt-1.5">
+            Demonstrating, mentoring, volunteering, and community initiatives.
+          </p>
+        </div>
+        <button type="button" data-add-cat="leadership" class="btn-ed self-start sm:self-auto">＋ Add Leadership</button>
+      </div>
+      <div id="leadershipStrip" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory"></div>
+    </section>
+
+    <!-- Full Filterable Directory -->
+    <section id="entries" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="serif-display text-4xl sm:text-5xl font-normal">All Entries<span class="accent-dot">.</span></h2>
+          <p class="text-sm text-[var(--muted)] mt-1">Search, filter, edit, or delete entries across every category.</p>
+        </div>
+        <button type="button" id="addEntryBtn" class="btn-ed primary">＋ Add Entry</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-7">
+        <input id="searchInput" type="search" class="input-ed flex-1" placeholder="Search by title, description, or year...">
+        <select id="filterSelect" class="input-ed sm:w-64">
+          <option value="all">All categories</option>
+          <option value="projects">Technical projects</option>
+          <option value="competitions">Competitions &amp; exhibitions</option>
+          <option value="research">Research &amp; innovation</option>
+          <option value="academic">Academic achievements</option>
+          <option value="leadership">Leadership &amp; contribution</option>
+        </select>
+      </div>
+
+      <div id="categorySections" class="space-y-8"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-14 border-t border-[var(--line)] reveal-on-scroll">
+      <div class="project-card flex flex-col md:flex-row items-start md:items-center gap-6">
+        <div class="relative w-20 h-20 rounded-2xl overflow-hidden bg-[var(--surface-2)] border border-[var(--line)] shrink-0 flex items-center justify-center text-xl font-bold">
+          <img id="aboutAvatarImg" alt="About portrait" class="w-full h-full object-cover hidden">
+          <span id="aboutAvatarInitials">KP</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="serif-display text-3xl sm:text-4xl font-normal m-0">About<span class="accent-dot">.</span></h2>
+          <p id="aboutText" class="text-sm sm:text-base text-[var(--muted)] mt-2 whitespace-pre-line m-0"></p>
+        </div>
+        <button type="button" id="aboutEditBtn" class="btn-ed shrink-0">Edit Profile</button>
+      </div>
+    </section>
+
+    <footer class="pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted)]">
+      <span id="footerCopy">Portfolio</span>
+      <span>Saved locally in <code>academicPortfolioV1</code></span>
+    </footer>
+  </main>
+
+  <!-- Entry CRUD Modal -->
+  <div class="modal-backdrop" id="entryModal" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+    <form class="modal-card !max-w-2xl" id="entryForm">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <h2 id="entryModalTitle" class="serif-display text-2xl font-normal m-0">Add Entry</h2>
+        <button type="button" id="closeEntryX" class="btn-ed !py-1 !px-2.5 text-xs">✕</button>
+      </div>
+      <input type="hidden" id="entryId">
+
+      <div class="flex flex-wrap gap-1.5 mb-4" role="tablist" aria-label="Entry form sections">
+        <button type="button" class="tab-btn active" data-entry-tab="basic">Basics</button>
+        <button type="button" class="tab-btn" data-entry-tab="media">Photos &amp; Circuits</button>
+        <button type="button" class="tab-btn" data-entry-tab="docs">Contribution &amp; Docs</button>
+        <button type="button" class="tab-btn" data-entry-tab="testing">Testing &amp; Events</button>
+      </div>
+
+      <div id="tab-basic" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="entryCategory" class="block text-xs font-semibold mb-1">Category</label>
+            <select id="entryCategory" class="input-ed" required>
+              <option value="projects">Technical projects</option>
+              <option value="competitions">Competitions &amp; exhibitions</option>
+              <option value="research">Research &amp; innovation</option>
+              <option value="academic">Academic achievements</option>
+              <option value="leadership">Leadership &amp; contribution</option>
+            </select>
+          </div>
+          <div>
+            <label for="entryDate" class="block text-xs font-semibold mb-1">Date / Year</label>
+            <input id="entryDate" class="input-ed" placeholder="e.g. 2026 or Dec 2026">
+          </div>
+        </div>
+        <div>
+          <label for="entryTitle" class="block text-xs font-semibold mb-1">Title *</label>
+          <input id="entryTitle" class="input-ed" required maxlength="120" placeholder="e.g. Dual-Mode Touch Switch">
+        </div>
+        <div>
+          <label for="entryDescription" class="block text-xs font-semibold mb-1">Summary / Short Description</label>
+          <textarea id="entryDescription" rows="2" class="input-ed" placeholder="Short card summary..."></textarea>
+        </div>
+        <div>
+          <label for="entryFullDescription" class="block text-xs font-semibold mb-1">Full Long-Form Description</label>
+          <textarea id="entryFullDescription" rows="4" class="input-ed" placeholder="Detailed problem statement, architecture, design decisions, and outcomes..."></textarea>
+        </div>
+        <div>
+          <label for="entryEvidence" class="block text-xs font-semibold mb-1">Evidence URL (optional)</label>
+          <input id="entryEvidence" type="url" class="input-ed" placeholder="https://...">
+        </div>
+      </div>
+
+      <div id="tab-media" class="space-y-4 hidden">
+        <div class="p-3.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-semibold">Project Photographs (compressed)</label>
+            <button type="button" id="uploadPhotosBtn" class="btn-ed !py-1 !px-2.5 text-xs">＋ Upload Photos</button>
+            <input type="file" id="photosInput" accept="image/*" multiple class="hidden">
+          </div>
+          <div class="flex gap-2">
+            <input id="photoUrlInput" type="url" class="input-ed flex-1" placeholder="Or paste external photo URL...">
+            <button type="button" id="addPhotoUrlBtn" class="btn-ed text-xs shrink-0">Add URL</button>
+          </div>
+          <div id="photoDraftList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3"></div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-semibold">Circuit Diagrams &amp; Schematics</label>
+            <button type="button" id="uploadCircuitsBtn" class="btn-ed !py-1 !px-2.5 text-xs">＋ Upload Diagrams</button>
+            <input type="file" id="circuitsInput" accept="image/*" multiple class="hidden">
+          </div>
+          <div class="flex gap-2">
+            <input id="circuitUrlInput" type="url" class="input-ed flex-1" placeholder="Or paste external schematic URL...">
+            <button type="button" id="addCircuitUrlBtn" class="btn-ed text-xs shrink-0">Add URL</button>
+          </div>
+          <div id="circuitDraftList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3"></div>
+        </div>
+      </div>
+
+      <div id="tab-docs" class="space-y-3.5 hidden">
+        <div>
+          <label for="entryContribution" class="block text-xs font-semibold mb-1">Individual Contribution Notes</label>
+          <textarea id="entryContribution" rows="4" class="input-ed" placeholder="What specific circuits, code, layout, or experiments did you own?"></textarea>
+        </div>
+        <div>
+          <label for="entryTechDocs" class="block text-xs font-semibold mb-1">Technical Documentation (notes, specs, links)</label>
+          <textarea id="entryTechDocs" rows="4" class="input-ed" placeholder="Datasheets, BOM notes, pinouts, firmware/protocol details, doc links..."></textarea>
+        </div>
+      </div>
+
+      <div id="tab-testing" class="space-y-3.5 hidden">
+        <div>
+          <label for="entryTesting" class="block text-xs font-semibold mb-1">Testing Results (measurements, waveforms, simulations)</label>
+          <textarea id="entryTesting" rows="4" class="input-ed" placeholder="Voltage rails, oscilloscope findings, SPICE/LTspice results, error margins..."></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="entryEventName" class="block text-xs font-semibold mb-1">Competition / Exhibition Name</label>
+            <input id="entryEventName" class="input-ed" placeholder="e.g. National Science & Engineering Fair">
+          </div>
+          <div>
+            <label for="entryEventAward" class="block text-xs font-semibold mb-1">Award / Placement</label>
+            <input id="entryEventAward" class="input-ed" placeholder="e.g. 1st Place / Finalist / Exhibitor">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="entryEventLink" class="block text-xs font-semibold mb-1">Certificate / Event Link</label>
+            <input id="entryEventLink" type="url" class="input-ed" placeholder="https://...">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Certificate / Evidence Photo</label>
+            <div class="flex items-center gap-2">
+              <button type="button" id="uploadCertBtn" class="btn-ed text-xs">Upload Photo</button>
+              <button type="button" id="clearCertBtn" class="btn-ed text-xs text-rose-400">Clear</button>
+              <input type="file" id="certInput" accept="image/*" class="hidden">
+            </div>
+          </div>
+        </div>
+        <div id="certDraftPreview" class="hidden mt-1">
+          <img id="certDraftImg" alt="Certificate preview" class="max-h-40 rounded-xl border border-[var(--line)] object-contain bg-[var(--surface)] p-1">
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 mt-5">
+        <button type="button" id="cancelEntry" class="btn-ed">Cancel</button>
+        <button type="submit" class="btn-ed primary">Save Entry</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Full-Screen Entry Detail View -->
+  <div class="detail-overlay" id="detailView" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sticky top-0 z-20 backdrop-blur-md border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <button type="button" id="detailBackBtn" class="btn-ed">← Back to portfolio</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="detailEditBtn" class="btn-ed text-xs">Edit</button>
+          <button type="button" id="detailDeleteBtn" class="btn-ed text-xs text-rose-400">Delete</button>
+          <button type="button" id="detailExportBtn" class="btn-ed text-xs">Export JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <article class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+      <header class="border-b border-[var(--line)] pb-8">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--accent)] font-semibold mb-3">
+          <span id="detailCategoryBadge">⚙️ Technical projects</span>
+          <span class="text-[var(--muted)]">•</span>
+          <span id="detailDate" class="text-[var(--muted)]">2026</span>
+          <span id="detailEvidenceWrap" class="hidden">
+            <span class="text-[var(--muted)]">•</span>
+            <a id="detailEvidenceLink" href="#" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-blue)]">Evidence Link ↗</a>
+          </span>
+        </div>
+        <h1 id="detailTitle" class="serif-display text-4xl sm:text-6xl font-normal leading-[1.08] m-0"></h1>
+        <p id="detailSummary" class="text-base sm:text-lg text-[var(--muted)] mt-4 max-w-3xl"></p>
+      </header>
+
+      <section class="project-card">
+        <h2 class="serif-display text-2xl sm:text-3xl font-normal m-0 mb-3">Overview &amp; Architecture<span class="accent-dot">.</span></h2>
+        <p id="detailFullDesc" class="text-sm sm:text-base text-[var(--muted)] whitespace-pre-line m-0"></p>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="project-card">
+          <h2 class="serif-display text-2xl font-normal m-0 mb-3">Project Photographs<span class="accent-dot">.</span></h2>
+          <div id="detailPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+        <div class="project-card">
+          <h2 class="serif-display text-2xl font-normal m-0 mb-3">Circuit Diagrams<span class="accent-dot">.</span></h2>
+          <div id="detailCircuitsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="project-card">
+          <h2 class="serif-display text-2xl font-normal m-0 mb-3">Individual Contribution<span class="accent-dot">.</span></h2>
+          <p id="detailContribution" class="text-sm text-[var(--muted)] whitespace-pre-line m-0"></p>
+        </div>
+        <div class="project-card">
+          <h2 class="serif-display text-2xl font-normal m-0 mb-3">Technical Documentation<span class="accent-dot">.</span></h2>
+          <p id="detailTechDocs" class="text-sm text-[var(--muted)] whitespace-pre-line m-0"></p>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="project-card">
+          <h2 class="serif-display text-2xl font-normal m-0 mb-3">Testing Results<span class="accent-dot">.</span></h2>
+          <p id="detailTesting" class="text-sm text-[var(--muted)] whitespace-pre-line m-0"></p>
+        </div>
+        <div class="project-card">
+          <h2 class="serif-display text-2xl font-normal m-0 mb-3">Competition &amp; Exhibition Evidence<span class="accent-dot">.</span></h2>
+          <div id="detailCompetitionBox" class="space-y-2.5 text-sm text-[var(--muted)]"></div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <!-- Lightbox Zoom Modal -->
+  <div class="lightbox-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between text-xs text-zinc-300">
+        <span id="lightboxCaption" class="truncate"></span>
+        <button type="button" id="closeLightboxBtn" class="btn-ed !py-1 !px-3 text-xs">Close (Esc)</button>
+      </div>
+      <img id="lightboxImg" alt="Expanded evidence" class="max-h-[82vh] w-auto max-w-full rounded-2xl border border-white/15 object-contain bg-black">
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-card max-w-md">
+      <h2 id="confirmTitle" class="serif-display text-xl font-normal m-0">Confirm</h2>
+      <p id="confirmMessage" class="text-sm text-[var(--muted)] mt-2"></p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button type="button" id="cancelConfirm" class="btn-ed">Cancel</button>
+        <button type="button" id="okConfirm" class="btn-ed primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <form class="modal-card !max-w-2xl" id="profileForm">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 id="profileModalTitle" class="serif-display text-2xl font-normal m-0">Edit Profile</h2>
+        <button type="button" id="closeProfileX" class="btn-ed !py-1 !px-2.5 text-xs">✕</button>
+      </div>
+      <div class="flex items-center gap-4 mb-4 p-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)]">
+        <div class="relative w-16 h-16 rounded-full overflow-hidden bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center text-base font-bold shrink-0">
+          <img id="previewAvatarImg" alt="Profile preview" class="w-full h-full object-cover hidden">
+          <span id="previewAvatarInitials">KP</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="uploadPhotoBtn" class="btn-ed text-xs">Upload Photo</button>
+          <button type="button" id="removePhotoBtn" class="btn-ed text-xs text-rose-400">Remove</button>
+          <input type="file" id="photoInput" accept="image/*" class="hidden">
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="profileName" class="block text-xs font-semibold mb-1">Full Name</label>
+          <input id="profileName" class="input-ed" required>
+        </div>
+        <div>
+          <label for="profileCourse" class="block text-xs font-semibold mb-1">Course / Focus</label>
+          <input id="profileCourse" class="input-ed">
+        </div>
+        <div>
+          <label for="profileYear" class="block text-xs font-semibold mb-1">Year / Stage</label>
+          <input id="profileYear" class="input-ed">
+        </div>
+        <div>
+          <label for="profileEmail" class="block text-xs font-semibold mb-1">Email</label>
+          <input id="profileEmail" type="email" class="input-ed">
+        </div>
+        <div>
+          <label for="profileWebsite" class="block text-xs font-semibold mb-1">Website URL</label>
+          <input id="profileWebsite" type="url" class="input-ed">
+        </div>
+        <div>
+          <label for="profileGithub" class="block text-xs font-semibold mb-1">GitHub URL</label>
+          <input id="profileGithub" type="url" class="input-ed">
+        </div>
+      </div>
+      <div class="mt-3">
+        <label for="profileIntro" class="block text-xs font-semibold mb-1">Short Intro</label>
+        <textarea id="profileIntro" rows="2" class="input-ed"></textarea>
+      </div>
+      <div class="mt-3">
+        <label for="profileAbout" class="block text-xs font-semibold mb-1">About</label>
+        <textarea id="profileAbout" rows="3" class="input-ed"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 mt-5">
+        <button type="button" id="cancelProfile" class="btn-ed">Cancel</button>
+        <button type="submit" class="btn-ed primary">Save Profile</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Quick Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-card !max-w-xl">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <h2 id="searchModalTitle" class="serif-display text-2xl font-normal m-0">Quick Search</h2>
+        <button type="button" id="closeSearchBtn" class="btn-ed !py-1 !px-2.5 text-xs">✕</button>
+      </div>
+      <input id="quickSearchInput" type="search" class="input-ed mb-3" placeholder="Search titles, categories, dates...">
+      <div id="quickSearchResults" class="space-y-2 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "academicPortfolioV1";
+
+    const CATEGORIES = [
+      { id: "projects", name: "Technical projects", icon: "⚙️", desc: "Hardware builds, circuits, and software utilities." },
+      { id: "competitions", name: "Competitions & exhibitions", icon: "🏆", desc: "Exhibitions, circuit challenges, and innovation contests." },
+      { id: "research", name: "Research & innovation", icon: "🔬", desc: "Experimental lab studies and technical notes." },
+      { id: "academic", name: "Academic achievements", icon: "🎓", desc: "Coursework honors, colloquiums, and milestones." },
+      { id: "leadership", name: "Leadership & contribution", icon: "🤝", desc: "Demonstrating, mentoring, and volunteering." }
+    ];
+
+    const STARTER = {
+      profile: {
+        name: "Kavindu Perera",
+        intro: "Documenting my academic milestones, hands-on electronics builds, competitions, and written notes in one clean place.",
+        about: "I am an undergraduate interested in understanding how science and technology solve real-world problems. This site documents my coursework, builds, research, and leadership milestones.",
+        course: "Physics & Electronics",
+        interest: "IoT & Hardware",
+        year: "Year 2",
+        website: "https://360-compo.vercel.app/",
+        github: "https://github.com",
+        email: "hello@example.com",
+        photo: ""
+      },
+      entries: [
+        {
+          id: "e-proj-1",
+          category: "projects",
+          title: "360 Compo",
+          date: "2026",
+          description: "Curated component reference and build notes for rapid circuit prototyping.",
+          fullDescription: "360 Compo organizes pinouts, decoupling rules, and quick-reference component notes to speed up breadboard and PCB bring-up.",
+          evidence: "https://360-compo.vercel.app/",
+          photos: [],
+          circuits: [],
+          contribution: "Designed the component taxonomy, verified footprints, and authored reference guides.",
+          techDocs: "Static web reference; JSON-backed component specs and verification checklists.",
+          testing: "Cross-checked against manufacturer datasheets across 40+ common passives and regulators.",
+          competition: { event: "", award: "", link: "", photo: "" }
+        },
+        {
+          id: "e-proj-2",
+          category: "projects",
+          title: "NE555 & UA741 Touch Switch",
+          date: "2026",
+          description: "Dual-mode capacitive and pulse touch-switch prototype with NE555 timing and UA741 signal conditioning.",
+          fullDescription: "Built a dual-mode touch switch combining a UA741 comparator stage with an NE555 monostable/toggle timer, supporting both momentary pulse and latched switching.",
+          evidence: "",
+          photos: [],
+          circuits: [],
+          contribution: "Schematic capture, breadboard validation, hysteresis tuning, and enclosure wiring.",
+          techDocs: "5V/12V rail decoupling, 100k input bias network, flyback protection diode on relay output.",
+          testing: "Verified clean debounce under 50Hz mains hum; measured 1.8s–12s adjustable pulse window.",
+          competition: { event: "Faculty Electronics Showcase", award: "Commended Prototype", link: "", photo: "" }
+        },
+        {
+          id: "e-comp-1",
+          category: "competitions",
+          title: "E-Waste Innovation Challenge",
+          date: "2026",
+          description: "Repurposed salvaged power supplies and sensor modules into a low-cost bench tester.",
+          fullDescription: "Converted discarded ATX rails and recovered displays into a current-limited bench diagnostic rig for student labs.",
+          evidence: "",
+          photos: [],
+          circuits: [],
+          contribution: "Lead hardware integrator and presenter.",
+          techDocs: "Fuse-protected rail selector and thermal cutoff notes.",
+          testing: "Load-tested up to 3A continuous with ripple under 45mVpp.",
+          competition: { event: "E-Waste Innovation Challenge", award: "Finalist", link: "", photo: "" }
+        },
+        {
+          id: "e-res-1",
+          category: "research",
+          title: "Constantan Resistivity & Copper Temp Coeff",
+          date: "Dec 2026",
+          description: "Lab study comparing bridge measurements, thermal drift, and uncertainty propagation for constantan resistivity and copper temperature coefficient.",
+          fullDescription: "Experimental comparison of Kelvin/Wheatstone bridge readings across controlled bath temperatures to quantify lead resistance and temperature coefficient drift.",
+          evidence: "",
+          photos: [],
+          circuits: [],
+          contribution: "Data acquisition, uncertainty analysis, and curve fitting.",
+          techDocs: "4-wire sense methodology and bath stabilization protocol.",
+          testing: "Residuals within ±0.4% across 25°C–75°C sweep.",
+          competition: { event: "", award: "", link: "", photo: "" }
+        },
+        {
+          id: "e-acad-1",
+          category: "academic",
+          title: "Electronics & Instrumentation Colloquium",
+          date: "2026",
+          description: "Presented op-amp active filtering trade-offs and PCB grounding practices to peers.",
+          fullDescription: "Walked through Sallen-Key vs. MFB filter sensitivity, GBWP limits, and star-grounding mistakes in mixed-signal boards.",
+          evidence: "",
+          photos: [],
+          circuits: [],
+          contribution: "Slide deck, SPICE plots, and live Q&A.",
+          techDocs: "Annotated handout and Bode plot comparisons.",
+          testing: "Simulated phase margin > 62° across target cutoff bands.",
+          competition: { event: "", award: "", link: "", photo: "" }
+        },
+        {
+          id: "e-lead-1",
+          category: "leadership",
+          title: "Campus Physics Lab Demonstrator",
+          date: "2026",
+          description: "Guided first-year students through oscilloscope calibration, safety checks, and lab reports.",
+          fullDescription: "Mentored small cohorts during weekly lab sessions, emphasizing probe compensation, safe current limits, and clear error reporting.",
+          evidence: "",
+          photos: [],
+          circuits: [],
+          contribution: "Lab mentoring, checklist authoring, and equipment triage.",
+          techDocs: "Student quick-start sheet for function generators and DMMs.",
+          testing: "Reduced probe-related measurement errors during mid-term practicals.",
+          competition: { event: "", award: "", link: "", photo: "" }
+        }
+      ]
+    };
+
+    let data = loadData();
+    let draftPhoto = data.profile.photo || "";
+    let draftPhotos = [];
+    let draftCircuits = [];
+    let draftCertPhoto = "";
+    let activeDetailId = null;
+    let confirmCallback = null;
+    let scrollObserver = null;
+
+    function normalizeEntry(e) {
+      return {
+        id: String(e.id || Date.now()),
+        category: e.category || "projects",
+        title: e.title || "Untitled",
+        date: e.date || "",
+        description: e.description || "",
+        fullDescription: e.fullDescription || "",
+        evidence: e.evidence || "",
+        photos: Array.isArray(e.photos) ? e.photos : [],
+        circuits: Array.isArray(e.circuits) ? e.circuits : [],
+        contribution: e.contribution || "",
+        techDocs: e.techDocs || "",
+        testing: e.testing || "",
+        competition: {
+          event: e.competition?.event || "",
+          award: e.competition?.award || "",
+          link: e.competition?.link || "",
+          photo: e.competition?.photo || ""
+        }
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!raw || !raw.profile || !Array.isArray(raw.entries)) return structuredClone(STARTER);
+        return {
+          profile: { ...STARTER.profile, ...raw.profile },
+          entries: raw.entries.map(normalizeEntry)
+        };
+      } catch {
+        return structuredClone(STARTER);
+      }
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      render();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function esc(s = "") {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function safeUrl(s = "") {
+      try {
+        const u = new URL(s);
+        return ["http:", "https:"].includes(u.protocol) ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function safeEmail(s = "") {
+      const v = String(s || "").trim();
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? `mailto:${v}` : "";
+    }
+
+    function initialsFrom(name = "") {
+      const parts = String(name).trim().split(/\s+/).filter(Boolean);
+      return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "ME";
+    }
+
+    function setAvatar(imgEl, initialsEl, photo, name) {
+      initialsEl.textContent = initialsFrom(name);
+      if (photo) {
+        imgEl.src = photo;
+        imgEl.classList.remove("hidden");
+        initialsEl.classList.add("hidden");
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.classList.add("hidden");
+        initialsEl.classList.remove("hidden");
+      }
+    }
+
+    function renderCardStrip(containerId, items, catIcon) {
+      const strip = document.getElementById(containerId);
+      strip.innerHTML = items.length ? items.map((item, idx) => {
+        const link = safeUrl(item.evidence);
+        const mediaCount = (item.photos?.length || 0) + (item.circuits?.length || 0);
+        return `
+          <article data-open-detail="${esc(item.id)}" class="project-card strip-card w-72 sm:w-80 shrink-0 snap-start flex flex-col justify-between gap-4 cursor-pointer" style="--reveal-delay:${Math.min(idx * 65, 260)}ms">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-[var(--surface-2)] border border-[var(--line)] flex items-center justify-center text-xl">${catIcon}</div>
+                ${mediaCount ? `<span class="text-[11px] text-[var(--muted)] px-2 py-0.5 rounded-full border border-[var(--line)] bg-[var(--surface-2)]">${mediaCount} media</span>` : ""}
+              </div>
+              <h3 class="serif-display text-2xl font-normal m-0">${esc(item.title)}</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted)] mt-2 whitespace-pre-line">${esc(item.description || item.fullDescription || "")}</p>
+            </div>
+            <div class="pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2 text-xs">
+              ${link
+                ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline truncate">${esc(link.replace(/^https?:\/\//, ""))} ↗</a>`
+                : `<span class="text-[var(--muted)]">${esc(item.date || "Open dossier →")}</span>`
+              }
+              <button type="button" data-edit="${esc(item.id)}" class="btn-ed !py-1 !px-2 text-[11px]">Edit</button>
+            </div>
+          </article>
+        `;
+      }).join("") : `<div class="project-card w-full text-center text-sm text-[var(--muted)]">No entries yet. Use the Add button above.</div>`;
+    }
+
+    function renderEditorialBlock(containerId, items, cat) {
+      const feed = document.getElementById(containerId);
+      feed.innerHTML = items.length ? items.map(item => {
+        const link = safeUrl(item.evidence);
+        return `
+          <article data-open-detail="${esc(item.id)}" class="writing-item pb-8 border-b border-[var(--line)] last:border-b-0 cursor-pointer">
+            <div class="inline-flex items-center gap-2 text-xs text-[var(--accent)] mb-2">
+              <span>${cat.icon}</span>
+              <span>${esc(cat.name)}</span>
+            </div>
+            <h3 class="serif-display text-3xl sm:text-4xl font-normal m-0">${esc(item.title)}</h3>
+            <p class="text-sm sm:text-base text-[var(--muted)] mt-3 whitespace-pre-line">${esc(item.description || item.fullDescription || "")}</p>
+            <div class="mt-4 flex items-center justify-center gap-3 text-xs text-[var(--muted)]">
+              <span>${esc(item.date || "")}</span>
+              ${link ? `<span>·</span><a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--ink)]">Evidence ↗</a>` : ""}
+              <span>·</span>
+              <button type="button" data-edit="${esc(item.id)}" class="underline hover:text-[var(--ink)] bg-transparent border-0 text-[var(--muted)] cursor-pointer p-0">Edit</button>
+            </div>
+          </article>
+        `;
+      }).join("") : `<p class="text-sm text-[var(--muted)]">No entries yet. Use the Add button above.</p>`;
+    }
+
+    function setupScrollAnimations() {
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const sections = document.querySelectorAll(".reveal-on-scroll");
+      const cards = document.querySelectorAll(".strip-card");
+
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        sections.forEach(s => s.classList.add("is-visible"));
+        cards.forEach(c => c.classList.add("in-rail"));
+        return;
+      }
+
+      if (scrollObserver) scrollObserver.disconnect();
+      scrollObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            scrollObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      sections.forEach(s => scrollObserver.observe(s));
+
+      document.querySelectorAll("[id$='Strip']").forEach(rail => {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => entry.target.classList.toggle("in-rail", entry.isIntersecting));
+        }, { root: rail, threshold: 0.2 });
+        rail.querySelectorAll(".strip-card").forEach(c => obs.observe(c));
+      });
+    }
+
+    function render() {
+      const p = data.profile;
+      const firstName = (p.name || "Builder").trim().split(/\s+/)[0];
+
+      document.getElementById("brandName").textContent = (p.name || "PORTFOLIO").toUpperCase();
+      document.getElementById("heroMetaLine").textContent = `${p.course || "Portfolio"} • ${p.year || "Current"}`;
+      document.getElementById("heroHeadline").innerHTML =
+        `Hey, I&rsquo;m <span class="font-semibold">${esc(firstName)}</span>. I&rsquo;m a builder of technical projects, circuits, and research notes, with a genuine obsession for making useful things<span class="accent-dot">.</span>`;
+      document.getElementById("heroIntro").textContent = p.intro || "";
+      document.getElementById("aboutText").textContent = p.about || "";
+      document.getElementById("footerCopy").textContent = `${p.name || "Portfolio"} • ${data.entries.length} entries`;
+
+      setAvatar(document.getElementById("heroAvatarImg"), document.getElementById("heroAvatarInitials"), p.photo, p.name);
+      setAvatar(document.getElementById("aboutAvatarImg"), document.getElementById("aboutAvatarInitials"), p.photo, p.name);
+
+      const site = safeUrl(p.website);
+      const gh = safeUrl(p.github);
+      const mail = safeEmail(p.email);
+      const linkSite = document.getElementById("linkWebsite");
+      const linkGh = document.getElementById("linkGithub");
+      const linkMail = document.getElementById("linkEmail");
+      linkSite.href = site || "#about";
+      linkSite.classList.toggle("hidden", !site);
+      linkGh.href = gh || "#about";
+      linkGh.classList.toggle("hidden", !gh);
+      linkMail.href = mail || "#about";
+      linkMail.classList.toggle("hidden", !mail);
+
+      const byCat = id => data.entries.filter(e => e.category === id);
+      const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+      renderCardStrip("projectsStrip", byCat("projects"), catMap.projects.icon);
+      renderCardStrip("competitionsStrip", byCat("competitions"), catMap.competitions.icon);
+      renderEditorialBlock("researchFeed", byCat("research"), catMap.research);
+      renderEditorialBlock("academicFeed", byCat("academic"), catMap.academic);
+      renderCardStrip("leadershipStrip", byCat("leadership"), catMap.leadership.icon);
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filterCat = document.getElementById("filterSelect").value;
+      const container = document.getElementById("categorySections");
+
+      container.innerHTML = CATEGORIES.filter(c => filterCat === "all" || filterCat === c.id).map(cat => {
+        const items = data.entries.filter(e => e.category === cat.id && (!q || `${e.title} ${e.description} ${e.date}`.toLowerCase().includes(q)));
+        const rows = items.length ? items.map(e => {
+          const link = safeUrl(e.evidence);
+          return `
+            <div data-open-detail="${esc(e.id)}" class="entry-row py-4 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-start justify-between gap-3 cursor-pointer">
+              <div class="min-w-0">
+                <h4 class="font-semibold text-sm sm:text-base m-0">${esc(e.title)}</h4>
+                ${e.description ? `<p class="text-xs sm:text-sm text-[var(--muted)] mt-1 whitespace-pre-line m-0">${esc(e.description)}</p>` : ""}
+                <div class="text-xs text-[var(--muted)] mt-1.5">
+                  ${esc(e.date || "")}${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-blue)]">Evidence ↗</a>` : ""}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-edit="${esc(e.id)}" class="btn-ed !py-1 !px-2.5 text-xs">Edit</button>
+                <button type="button" data-delete="${esc(e.id)}" class="btn-ed !py-1 !px-2.5 text-xs text-rose-400">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="py-4 border-t border-[var(--line)] text-xs text-[var(--muted)]">No entries in this section yet.</div>`;
+        return `
+          <div class="project-card">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <h3 class="serif-display text-2xl font-normal m-0">${cat.icon} ${esc(cat.name)}</h3>
+              <span class="text-xs text-[var(--muted)]">${items.length}</span>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join("");
+
+      setupScrollAnimations();
+    }
+
+    function setEntryTab(tabName) {
+      document.querySelectorAll("[data-entry-tab]").forEach(b => b.classList.toggle("active", b.dataset.entryTab === tabName));
+      ["basic", "media", "docs", "testing"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+    }
+    document.querySelectorAll("[data-entry-tab]").forEach(btn => {
+      btn.onclick = () => setEntryTab(btn.dataset.entryTab);
+    });
+
+    function renderMediaDraftList(listId, items, kind) {
+      const box = document.getElementById(listId);
+      box.innerHTML = items.length ? items.map((src, i) => `
+        <div class="relative rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface)] aspect-video">
+          <img src="${esc(src)}" alt="${kind} ${i + 1}" class="w-full h-full object-cover">
+          <button type="button" data-rm-media="${kind}:${i}" class="absolute top-1.5 right-1.5 btn-ed !py-0.5 !px-2 text-[10px] text-rose-400">✕</button>
+        </div>
+      `).join("") : `<div class="col-span-full text-[11px] text-[var(--muted)]">No ${kind} added yet.</div>`;
+    }
+
+    function renderCertDraft() {
+      const wrap = document.getElementById("certDraftPreview");
+      const img = document.getElementById("certDraftImg");
+      if (draftCertPhoto) {
+        img.src = draftCertPhoto;
+        wrap.classList.remove("hidden");
+      } else {
+        img.removeAttribute("src");
+        wrap.classList.add("hidden");
+      }
+    }
+
+    async function compressImageFile(file, maxSide = 960, quality = 0.8) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = reject;
+        i.src = dataUrl;
+      });
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+
+    document.getElementById("uploadPhotosBtn").onclick = () => document.getElementById("photosInput").click();
+    document.getElementById("photosInput").onchange = async e => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        try { draftPhotos.push(await compressImageFile(f, 960, 0.8)); } catch {}
+      }
+      renderMediaDraftList("photoDraftList", draftPhotos, "photo");
+      e.target.value = "";
+    };
+
+    document.getElementById("addPhotoUrlBtn").onclick = () => {
+      const url = safeUrl(document.getElementById("photoUrlInput").value.trim());
+      if (!url) return showToast("Enter a valid http/https photo URL");
+      draftPhotos.push(url);
+      document.getElementById("photoUrlInput").value = "";
+      renderMediaDraftList("photoDraftList", draftPhotos, "photo");
+    };
+
+    document.getElementById("uploadCircuitsBtn").onclick = () => document.getElementById("circuitsInput").click();
+    document.getElementById("circuitsInput").onchange = async e => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        try { draftCircuits.push(await compressImageFile(f, 1100, 0.84)); } catch {}
+      }
+      renderMediaDraftList("circuitDraftList", draftCircuits, "circuit");
+      e.target.value = "";
+    };
+
+    document.getElementById("addCircuitUrlBtn").onclick = () => {
+      const url = safeUrl(document.getElementById("circuitUrlInput").value.trim());
+      if (!url) return showToast("Enter a valid http/https diagram URL");
+      draftCircuits.push(url);
+      document.getElementById("circuitUrlInput").value = "";
+      renderMediaDraftList("circuitDraftList", draftCircuits, "circuit");
+    };
+
+    document.getElementById("entryModal").addEventListener("click", e => {
+      const btn = e.target.closest("[data-rm-media]");
+      if (!btn) return;
+      const [kind, idxStr] = btn.dataset.rmMedia.split(":");
+      const idx = Number(idxStr);
+      if (kind === "photo") { draftPhotos.splice(idx, 1); renderMediaDraftList("photoDraftList", draftPhotos, "photo"); }
+      if (kind === "circuit") { draftCircuits.splice(idx, 1); renderMediaDraftList("circuitDraftList", draftCircuits, "circuit"); }
+    });
+
+    document.getElementById("uploadCertBtn").onclick = () => document.getElementById("certInput").click();
+    document.getElementById("certInput").onchange = async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try { draftCertPhoto = await compressImageFile(f, 960, 0.82); renderCertDraft(); } catch {}
+      e.target.value = "";
+    };
+    document.getElementById("clearCertBtn").onclick = () => { draftCertPhoto = ""; renderCertDraft(); };
+
+    function populateEntryForm(item) {
+      document.getElementById("entryId").value = item?.id || "";
+      document.getElementById("entryCategory").value = item?.category || "projects";
+      document.getElementById("entryTitle").value = item?.title || "";
+      document.getElementById("entryDate").value = item?.date || "";
+      document.getElementById("entryDescription").value = item?.description || "";
+      document.getElementById("entryFullDescription").value = item?.fullDescription || "";
+      document.getElementById("entryEvidence").value = item?.evidence || "";
+      document.getElementById("entryContribution").value = item?.contribution || "";
+      document.getElementById("entryTechDocs").value = item?.techDocs || "";
+      document.getElementById("entryTesting").value = item?.testing || "";
+      document.getElementById("entryEventName").value = item?.competition?.event || "";
+      document.getElementById("entryEventAward").value = item?.competition?.award || "";
+      document.getElementById("entryEventLink").value = item?.competition?.link || "";
+      draftPhotos = [...(item?.photos || [])];
+      draftCircuits = [...(item?.circuits || [])];
+      draftCertPhoto = item?.competition?.photo || "";
+      renderMediaDraftList("photoDraftList", draftPhotos, "photo");
+      renderMediaDraftList("circuitDraftList", draftCircuits, "circuit");
+      renderCertDraft();
+      setEntryTab("basic");
+    }
+
+    function openNewEntry(category = "projects") {
+      document.getElementById("entryForm").reset();
+      populateEntryForm({ category });
+      document.getElementById("entryModalTitle").textContent = "Add Entry";
+      openModal("entryModal");
+    }
+
+    document.getElementById("addEntryBtn").onclick = () => openNewEntry(document.getElementById("filterSelect").value === "all" ? "projects" : document.getElementById("filterSelect").value);
+    document.getElementById("heroAddBtn").onclick = () => openNewEntry("projects");
+    document.querySelectorAll("[data-add-cat]").forEach(btn => { btn.onclick = () => openNewEntry(btn.dataset.addCat); });
+    document.getElementById("cancelEntry").onclick = () => closeModal("entryModal");
+    document.getElementById("closeEntryX").onclick = () => closeModal("entryModal");
+
+    document.getElementById("entryForm").onsubmit = e => {
+      e.preventDefault();
+      const id = document.getElementById("entryId").value || String(Date.now());
+      const existing = data.entries.find(x => x.id === id);
+      const item = normalizeEntry({
+        id,
+        category: document.getElementById("entryCategory").value,
+        title: document.getElementById("entryTitle").value.trim(),
+        date: document.getElementById("entryDate").value.trim(),
+        description: document.getElementById("entryDescription").value.trim(),
+        fullDescription: document.getElementById("entryFullDescription").value.trim(),
+        evidence: document.getElementById("entryEvidence").value.trim(),
+        photos: draftPhotos,
+        circuits: draftCircuits,
+        contribution: document.getElementById("entryContribution").value.trim(),
+        techDocs: document.getElementById("entryTechDocs").value.trim(),
+        testing: document.getElementById("entryTesting").value.trim(),
+        competition: {
+          event: document.getElementById("entryEventName").value.trim(),
+          award: document.getElementById("entryEventAward").value.trim(),
+          link: document.getElementById("entryEventLink").value.trim(),
+          photo: draftCertPhoto
+        }
+      });
+      if (!item.title) return;
+      if (existing) {
+        const idx = data.entries.findIndex(x => x.id === id);
+        data.entries[idx] = item;
+      } else {
+        data.entries.unshift(item);
+      }
+      save();
+      closeModal("entryModal");
+      if (activeDetailId === id) openDetailView(id);
+      showToast("Entry saved");
+    };
+
+    function renderGalleryGrid(containerId, urls, label) {
+      const box = document.getElementById(containerId);
+      const valid = (urls || []).map(safeUrl).filter(u => u || u.startsWith("data:image/"));
+      const clean = (urls || []).filter(u => typeof u === "string" && (u.startsWith("data:image/") || safeUrl(u)));
+      box.innerHTML = clean.length ? clean.map((src, i) => `
+        <button type="button" data-lightbox-src="${esc(src)}" data-lightbox-caption="${esc(`${label} ${i + 1}`)}" class="group relative aspect-video rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-2)] cursor-pointer p-0">
+          <img src="${esc(src)}" alt="${esc(`${label} ${i + 1}`)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        </button>
+      `).join("") : `<div class="col-span-full text-xs text-[var(--muted)]">No ${label.toLowerCase()} added yet.</div>`;
+    }
+
+    function openDetailView(id) {
+      const item = data.entries.find(x => x.id === id);
+      if (!item) return;
+      activeDetailId = item.id;
+      const cat = CATEGORIES.find(c => c.id === item.category) || CATEGORIES[0];
+      document.getElementById("detailCategoryBadge").textContent = `${cat.icon} ${cat.name}`;
+      document.getElementById("detailDate").textContent = item.date || "Portfolio";
+      document.getElementById("detailTitle").textContent = item.title;
+      document.getElementById("detailSummary").textContent = item.description || "";
+      document.getElementById("detailFullDesc").textContent = item.fullDescription || item.description || "No detailed overview added yet.";
+
+      const evLink = safeUrl(item.evidence);
+      const evWrap = document.getElementById("detailEvidenceWrap");
+      const evAnchor = document.getElementById("detailEvidenceLink");
+      if (evLink) { evAnchor.href = evLink; evWrap.classList.remove("hidden"); }
+      else { evWrap.classList.add("hidden"); }
+
+      renderGalleryGrid("detailPhotosGrid", item.photos, "Photograph");
+      renderGalleryGrid("detailCircuitsGrid", item.circuits, "Circuit Diagram");
+
+      document.getElementById("detailContribution").textContent = item.contribution || "No individual contribution notes recorded yet.";
+      document.getElementById("detailTechDocs").textContent = item.techDocs || "No technical documentation recorded yet.";
+      document.getElementById("detailTesting").textContent = item.testing || "No testing results recorded yet.";
+
+      const comp = item.competition || {};
+      const compLink = safeUrl(comp.link);
+      const compPhoto = (typeof comp.photo === "string" && (comp.photo.startsWith("data:image/") || safeUrl(comp.photo))) ? comp.photo : "";
+      const compBox = document.getElementById("detailCompetitionBox");
+      const parts = [];
+      if (comp.event) parts.push(`<div><strong class="text-[var(--ink)]">Event:</strong> ${esc(comp.event)}</div>`);
+      if (comp.award) parts.push(`<div><strong class="text-[var(--ink)]">Placement / Award:</strong> ${esc(comp.award)}</div>`);
+      if (compLink) parts.push(`<div><a href="${esc(compLink)}" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent-blue)]">Certificate / Event Page ↗</a></div>`);
+      if (compPhoto) parts.push(`<button type="button" data-lightbox-src="${esc(compPhoto)}" data-lightbox-caption="Competition Evidence" class="mt-2 rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-2)] p-1 cursor-pointer block"><img src="${esc(compPhoto)}" alt="Competition evidence" class="max-h-48 object-contain rounded-lg"></button>`);
+      compBox.innerHTML = parts.length ? parts.join("") : `<div>No competition or exhibition evidence recorded yet.</div>`;
+
+      document.getElementById("detailView").classList.add("show");
+      document.getElementById("detailView").scrollTop = 0;
+    }
+
+    function closeDetailView() {
+      activeDetailId = null;
+      document.getElementById("detailView").classList.remove("show");
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "";
+      document.getElementById("lightboxModal").classList.add("show");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("show");
+      document.getElementById("lightboxImg").removeAttribute("src");
+    }
+
+    document.getElementById("detailBackBtn").onclick = closeDetailView;
+    document.getElementById("closeLightboxBtn").onclick = closeLightbox;
+    document.getElementById("lightboxModal").onclick = e => { if (e.target.id === "lightboxModal") closeLightbox(); };
+
+    document.getElementById("detailView").addEventListener("click", e => {
+      const lb = e.target.closest("[data-lightbox-src]");
+      if (lb) return openLightbox(lb.dataset.lightboxSrc, lb.dataset.lightboxCaption);
+    });
+
+    document.getElementById("detailEditBtn").onclick = () => {
+      const item = data.entries.find(x => x.id === activeDetailId);
+      if (!item) return;
+      populateEntryForm(item);
+      document.getElementById("entryModalTitle").textContent = "Edit Entry";
+      openModal("entryModal");
+    };
+
+    document.getElementById("detailDeleteBtn").onclick = () => {
+      const item = data.entries.find(x => x.id === activeDetailId);
+      if (!item) return;
+      askConfirm("Delete Entry", `Remove "${item.title}"?`, () => {
+        data.entries = data.entries.filter(x => x.id !== item.id);
+        save();
+        closeDetailView();
+        showToast("Entry deleted");
+      });
+    };
+
+    document.getElementById("detailExportBtn").onclick = () => {
+      const item = data.entries.find(x => x.id === activeDetailId);
+      if (!item) return;
+      const blob = new Blob([JSON.stringify({ profile: data.profile, entries: [item] }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(item.title || "entry").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Entry JSON exported");
+    };
+
+    function handleEntryActions(e) {
+      if (e.target.closest("a[href]")) return;
+      const editBtn = e.target.closest("[data-edit]");
+      const delBtn = e.target.closest("[data-delete]");
+      if (editBtn) {
+        const item = data.entries.find(x => x.id === editBtn.dataset.edit);
+        if (!item) return;
+        populateEntryForm(item);
+        document.getElementById("entryModalTitle").textContent = "Edit Entry";
+        openModal("entryModal");
+        return;
+      }
+      if (delBtn) {
+        const item = data.entries.find(x => x.id === delBtn.dataset.delete);
+        if (!item) return;
+        askConfirm("Delete Entry", `Remove "${item.title}"?`, () => {
+          data.entries = data.entries.filter(x => x.id !== item.id);
+          save();
+          showToast("Entry deleted");
+        });
+        return;
+      }
+      const card = e.target.closest("[data-open-detail]");
+      if (card) openDetailView(card.dataset.openDetail);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("show");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    function askConfirm(title, message, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onOk;
+      openModal("confirmModal");
+    }
+
+    document.getElementById("cancelConfirm").onclick = () => {
+      confirmCallback = null;
+      closeModal("confirmModal");
+    };
+
+    document.getElementById("okConfirm").onclick = () => {
+      const fn = confirmCallback;
+      confirmCallback = null;
+      closeModal("confirmModal");
+      if (typeof fn === "function") fn();
+    };
+
+    ["projectsStrip", "competitionsStrip", "researchFeed", "academicFeed", "leadershipStrip", "categorySections"]
+      .forEach(id => { document.getElementById(id).onclick = handleEntryActions; });
+
+    function openProfileModal() {
+      const p = data.profile;
+      draftPhoto = p.photo || "";
+      document.getElementById("profileName").value = p.name || "";
+      document.getElementById("profileCourse").value = p.course || "";
+      document.getElementById("profileYear").value = p.year || "";
+      document.getElementById("profileEmail").value = p.email || "";
+      document.getElementById("profileWebsite").value = p.website || "";
+      document.getElementById("profileGithub").value = p.github || "";
+      document.getElementById("profileIntro").value = p.intro || "";
+      document.getElementById("profileAbout").value = p.about || "";
+      setAvatar(document.getElementById("previewAvatarImg"), document.getElementById("previewAvatarInitials"), draftPhoto, p.name);
+      openModal("profileModal");
+    }
+
+    document.getElementById("editProfileBtn").onclick = openProfileModal;
+    document.getElementById("aboutEditBtn").onclick = openProfileModal;
+    document.getElementById("cancelProfile").onclick = () => closeModal("profileModal");
+    document.getElementById("closeProfileX").onclick = () => closeModal("profileModal");
+
+    document.getElementById("uploadPhotoBtn").onclick = () => document.getElementById("photoInput").click();
+    document.getElementById("removePhotoBtn").onclick = () => {
+      draftPhoto = "";
+      setAvatar(document.getElementById("previewAvatarImg"), document.getElementById("previewAvatarInitials"), "", document.getElementById("profileName").value);
+    };
+
+    document.getElementById("photoInput").onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = dataUrl;
+        });
+        const maxSide = 420;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        draftPhoto = canvas.toDataURL("image/jpeg", 0.82);
+        setAvatar(document.getElementById("previewAvatarImg"), document.getElementById("previewAvatarInitials"), draftPhoto, document.getElementById("profileName").value);
+        showToast("Photo compressed");
+      } catch {
+        showToast("Could not process image");
+      }
+      e.target.value = "";
+    };
+
+    document.getElementById("profileForm").onsubmit = e => {
+      e.preventDefault();
+      data.profile = {
+        ...data.profile,
+        name: document.getElementById("profileName").value.trim() || STARTER.profile.name,
+        course: document.getElementById("profileCourse").value.trim(),
+        year: document.getElementById("profileYear").value.trim(),
+        email: document.getElementById("profileEmail").value.trim(),
+        website: document.getElementById("profileWebsite").value.trim(),
+        github: document.getElementById("profileGithub").value.trim(),
+        intro: document.getElementById("profileIntro").value.trim(),
+        about: document.getElementById("profileAbout").value.trim(),
+        photo: draftPhoto
+      };
+      save();
+      closeModal("profileModal");
+      showToast("Profile updated");
+    };
+
+    document.getElementById("searchInput").oninput = render;
+    document.getElementById("filterSelect").onchange = render;
+
+    function openQuickSearch() {
+      openModal("searchModal");
+      const input = document.getElementById("quickSearchInput");
+      input.value = "";
+      renderQuickResults("");
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function renderQuickResults(query) {
+      const q = query.trim().toLowerCase();
+      const matches = data.entries.filter(e => !q || `${e.title} ${e.description} ${e.category} ${e.date}`.toLowerCase().includes(q));
+      const box = document.getElementById("quickSearchResults");
+      box.innerHTML = matches.length ? matches.slice(0, 12).map(e => `
+        <button type="button" data-quick-edit="${esc(e.id)}" class="w-full text-left p-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] cursor-pointer">
+          <div class="text-sm font-semibold">${esc(e.title)}</div>
+          <div class="text-xs text-[var(--muted)]">${esc(e.category)} · ${esc(e.date || "")}</div>
+        </button>
+      `).join("") : `<div class="text-xs text-[var(--muted)] py-4 text-center">No matching entries.</div>`;
+    }
+
+    document.getElementById("searchModalBtn").onclick = openQuickSearch;
+    document.getElementById("closeSearchBtn").onclick = () => closeModal("searchModal");
+    document.getElementById("quickSearchInput").oninput = e => renderQuickResults(e.target.value);
+    document.getElementById("quickSearchResults").onclick = e => {
+      const btn = e.target.closest("[data-quick-edit]");
+      if (!btn) return;
+      closeModal("searchModal");
+      const item = data.entries.find(x => x.id === btn.dataset.quickEdit);
+      if (!item) return;
+      document.getElementById("entryId").value = item.id;
+      document.getElementById("entryCategory").value = item.category;
+      document.getElementById("entryTitle").value = item.title;
+      document.getElementById("entryDate").value = item.date || "";
+      document.getElementById("entryDescription").value = item.description || "";
+      document.getElementById("entryEvidence").value = item.evidence || "";
+      document.getElementById("entryModalTitle").textContent = "Edit Entry";
+      openModal("entryModal");
+    };
+
+    window.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openQuickSearch();
+      } else if (e.key === "Escape") {
+        if (document.getElementById("lightboxModal").classList.contains("show")) return closeLightbox();
+        const openModals = ["entryModal", "profileModal", "searchModal", "confirmModal"].filter(id => document.getElementById(id).classList.contains("show"));
+        if (openModals.length) {
+          openModals.forEach(closeModal);
+        } else if (document.getElementById("detailView").classList.contains("show")) {
+          closeDetailView();
+        }
+      }
+    });
+
+    const savedTheme = localStorage.getItem("portfolioTheme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeBtn").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("portfolioTheme", next);
+      showToast(`Switched to ${next} mode`);
+    };
+
+    document.getElementById("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "academic-portfolio-backup.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Backup exported");
+    };
+
+    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
+    document.getElementById("importFile").onchange = async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const imported = JSON.parse(await f.text());
+        if (!imported || !imported.profile || !Array.isArray(imported.entries)) throw new Error("Invalid");
+        askConfirm("Import Backup", "Replace current portfolio data with this backup?", () => {
+          data = { profile: { ...STARTER.profile, ...imported.profile }, entries: imported.entries.map(normalizeEntry) };
+          save();
+          showToast("Backup imported");
+        });
+      } catch {
+        showToast("Invalid JSON backup file");
+      }
+      e.target.value = "";
+    };
+
+    document.querySelectorAll(".modal-backdrop").forEach(el => {
+      el.addEventListener("click", e => { if (e.target === el) closeModal(el.id); });
+    });
+
+    render();
+  </script>
+</body>
+</html>
